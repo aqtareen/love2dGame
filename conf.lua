@@ -1,4 +1,5 @@
 function love.conf(t)
+    t.window.display = 2
     t.identity = "data/saves"
     t.console = false
     t.gammacorrect = true
