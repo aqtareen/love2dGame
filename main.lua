@@ -1,5 +1,7 @@
 local love =  require("love")
 local Cat = require("Cat")
+math.randomseed(os.time())
+
 local game = {
     state = {
         menu = true,
