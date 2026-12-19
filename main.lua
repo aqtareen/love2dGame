@@ -83,6 +83,7 @@ function love.update(dt) --dt is delta time, does gameplay
 end
 
 function love.draw() --draws
+love.graphics.printf("FPS: "..tostring(love.timer.getFPS()), love.graphics.newFont(16), 10, love.graphics.getHeight() - 20, love.graphics.getWidth(), "left")
     love.graphics.draw(mousedisplay.sprite, mousedisplay.x, mousedisplay.y)
     love.graphics.scale(0.3)
     if cat.animation.direction == "right" then
