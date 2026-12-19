@@ -1,5 +1,5 @@
 local love =  require("love")
-
+local Cat = require("Cat")
 local game = {
     state = {
         menu = true,
@@ -15,21 +15,10 @@ local mousedisplay = {
     sprite = love.graphics.newImage("sprite/cursor/cursor-pointer-8.png")
 }
 
+local cat = Cat()
+
 function love.load() --loads initial variables
 love.mouse.setVisible(false)
-    _G.cat= {
-        x = 0,
-        y = 0,
-        sprite = love.graphics.newImage("sprite/walk.png"),
-        speed = 5,
-        animation = {
-        direction = "right",
-        idle = true,
-        frame = 1,
-        max_frames =10,
-        timer = 0.1
-        }
-    }
     --1626x1896
     SPRITE_WIDTH = 1626
     SPRITE_HEIGHT =1896
