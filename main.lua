@@ -1,10 +1,11 @@
 local love =  require("love")
-local Cat = require("Cat")
+local Cat = require "Cat"
+local Menu = require "menu"
 math.randomseed(os.time())
 
 local game = {
     state = {
-        menu = true,
+        mainmenu = true,
         paused = false,
         running = false,
         ended = false,
@@ -18,6 +19,7 @@ local mousedisplay = {
 }
 
 local cat = Cat()
+local menu = Menu()
 
 function love.load() --loads initial variables
 love.mouse.setVisible(false)
@@ -39,9 +41,7 @@ quads[10] = love.graphics.newQuad(0,1422,QUAD_WIDTH,QUAD_HEIGHT,SPRITE_WIDTH,SPR
 end
 
 function love.update(dt) --dt is delta time, does gameplay
-if love.keyboard.isDown("return") then
-        game.state.menu = false
-    end
+
     mousedisplay.x, mousedisplay.y = love.mouse.getPosition()
     if love.keyboard.isDown("s") then
         cat.animation.idle = false
@@ -78,9 +78,8 @@ end
 
 function love.draw() --draws
     love.graphics.printf("FPS: "..tostring(love.timer.getFPS()), love.graphics.newFont(16), 10, love.graphics.getHeight() - 20, love.graphics.getWidth(), "left")
-    love.graphics.draw(mousedisplay.sprite, mousedisplay.x, mousedisplay.y)
 
-if not game.state.menu then       
+if not game.state.mainmenu then       
     love.graphics.scale(0.3)
     if cat.animation.direction == "right" then
         love.graphics.draw(cat.sprite, quads[cat.animation.frame], cat.x, cat.y)
@@ -88,11 +87,10 @@ if not game.state.menu then
         love.graphics.draw(cat.sprite, quads[cat.animation.frame], cat.x, cat.y, 0 , -1 , 1, QUAD_WIDTH, 0)
     end
 else
-    love.graphics.printf("Press Enter to Start", love.graphics.newFont(32), 0, love.graphics.getHeight()/2, love.graphics.getWidth(), "center")
+    menu:drawMenu()
 end
 
-
-
+love.graphics.draw(mousedisplay.sprite, mousedisplay.x, mousedisplay.y)
 
 
 end
