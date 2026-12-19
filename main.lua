@@ -1,0 +1,76 @@
+
+
+
+function love.load() --loads initial variables
+    _G.cat= {
+        x = 0,
+        y = 0,
+        sprite = love.graphics.newImage("sprite/walk.png"),
+        speed = 5,
+        animation = {
+        direction = "right",
+        idle = true,
+        frame = 1,
+        max_frames =10,
+        timer = 0.1
+        }
+    }
+    --1626x1896
+    SPRITE_WIDTH = 1626
+    SPRITE_HEIGHT =1896
+    QUAD_WIDTH  = 542 
+    QUAD_HEIGHT  = 474
+    local k = 1
+    _G.quads = {}
+        for i = 1, 3 do
+            for j= 1,3 do
+                quads[k] = love.graphics.newQuad(QUAD_WIDTH * (j-1),QUAD_HEIGHT * (i-1), QUAD_WIDTH, QUAD_HEIGHT, SPRITE_WIDTH, SPRITE_HEIGHT)
+                k= k+1
+            end
+    end
+quads[10] = love.graphics.newQuad(0,1422,QUAD_WIDTH,QUAD_HEIGHT,SPRITE_WIDTH,SPRITE_HEIGHT)
+
+end
+
+function love.update(dt) --dt is delta time, does gameplay
+    if love.keyboard.isDown("s") then
+        cat.animation.idle = false
+        cat.y = cat.y + cat.speed
+    elseif love.keyboard.isDown("a") then
+        cat.animation.idle = false
+        cat.x = cat.x - cat.speed
+        cat.animation.direction = "left"
+    elseif love.keyboard.isDown("d") then
+        cat.animation.idle = false
+        cat.x = cat.x + cat.speed
+        cat.animation.direction = "right"
+    elseif love.keyboard.isDown("w") then
+        cat.animation.idle = false
+        cat.y = cat.y - cat.speed
+    else
+        cat.animation.idle = true
+        cat.animation.frame = 1
+    end
+    if not cat.animation.idle then
+            cat.animation.timer = cat.animation.timer + dt
+
+            if cat.animation.timer > 0.2 then
+                cat.animation.timer = 0.1
+
+                cat.animation.frame = cat.animation.frame +1
+
+              if cat.animation.frame > cat.animation.max_frames then
+                cat.animation.frame = 1  
+              end
+            end
+        end
+end
+
+function love.draw() --draws
+    love.graphics.scale(0.3)
+    if cat.animation.direction == "right" then
+        love.graphics.draw(cat.sprite, quads[cat.animation.frame], cat.x, cat.y)
+    else
+        love.graphics.draw(cat.sprite, quads[cat.animation.frame], cat.x, cat.y, 0 , -1 , 1, QUAD_WIDTH, 0)
+    end
+end
