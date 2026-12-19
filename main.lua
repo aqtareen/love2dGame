@@ -1,6 +1,7 @@
 local love =  require("love")
 local Cat = require "Cat"
 local Menu = require "menu"
+local Mouse = require "/Assets/Mouse"
 math.randomseed(os.time())
 
 local game = {
@@ -12,14 +13,11 @@ local game = {
     }
 }
 
-local mousedisplay = {
-    x = 0,
-    y = 0,
-    sprite = love.graphics.newImage("sprite/cursor/cursor-pointer-8.png")
-}
+
 
 local cat = Cat()
 local menu = Menu()
+local mousedisplay = Mouse()
 
 function love.load() --loads initial variables
 love.mouse.setVisible(false)
@@ -42,7 +40,7 @@ end
 
 function love.update(dt) --dt is delta time, does gameplay
 
-    mousedisplay.x, mousedisplay.y = love.mouse.getPosition()
+    mousedisplay:update()
     if love.keyboard.isDown("s") then
         cat.animation.idle = false
         cat.y = cat.y + cat.speed
@@ -78,7 +76,7 @@ end
 
 function love.draw() --draws
     love.graphics.printf("FPS: "..tostring(love.timer.getFPS()), love.graphics.newFont(16), 10, love.graphics.getHeight() - 20, love.graphics.getWidth(), "left")
-
+    mousedisplay:draw()
 if not game.state.mainmenu then       
     love.graphics.scale(0.3)
     if cat.animation.direction == "right" then
@@ -90,7 +88,7 @@ else
     menu:drawMenu()
 end
 
-love.graphics.draw(mousedisplay.sprite, mousedisplay.x, mousedisplay.y)
+
 
 
 end
