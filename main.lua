@@ -1,7 +1,22 @@
+local love =  require("love")
 
+local game = {
+    state = {
+        menu = true,
+        paused = false,
+        running = false,
+        ended = false,
+    }
+}
 
+local mousedisplay = {
+    x = 0,
+    y = 0,
+    sprite = love.graphics.newImage("sprite/cursor/cursor-pointer-8.png")
+}
 
 function love.load() --loads initial variables
+love.mouse.setVisible(false)
     _G.cat= {
         x = 0,
         y = 0,
@@ -33,6 +48,7 @@ quads[10] = love.graphics.newQuad(0,1422,QUAD_WIDTH,QUAD_HEIGHT,SPRITE_WIDTH,SPR
 end
 
 function love.update(dt) --dt is delta time, does gameplay
+    mousedisplay.x, mousedisplay.y = love.mouse.getPosition()
     if love.keyboard.isDown("s") then
         cat.animation.idle = false
         cat.y = cat.y + cat.speed
@@ -67,6 +83,7 @@ function love.update(dt) --dt is delta time, does gameplay
 end
 
 function love.draw() --draws
+    love.graphics.draw(mousedisplay.sprite, mousedisplay.x, mousedisplay.y)
     love.graphics.scale(0.3)
     if cat.animation.direction == "right" then
         love.graphics.draw(cat.sprite, quads[cat.animation.frame], cat.x, cat.y)
