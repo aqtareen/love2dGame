@@ -1,10 +1,9 @@
 local love = require("love")
 
-function Page(title, titlefont, font, bg_image, bg_colour,font_colour)
+function Page(title, titlefont, bg_image, bg_colour,font_colour)
     return {
         title = title,
         titlefont = titlefont,
-        font = font,
         bg_image = bg_image,
         bg_colour = bg_colour,
         font_colour = font_colour,
