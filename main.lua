@@ -1,6 +1,6 @@
 local love =  require("love")
 local Cat = require "Cat"
-local Menu = require "menu"
+local Menu = require "/pages/Menu"
 local Mouse = require "/Assets/Mouse"
 math.randomseed(os.time())
 
