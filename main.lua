@@ -2,21 +2,16 @@ local love =  require("love")
 local Cat = require "Cat"
 local Menu = require "/pages/Menu"
 local Mouse = require "/Assets/Mouse"
+local Gamestate = require "/Gameflow/Gamestate"
 math.randomseed(os.time())
 
-local game = {
-    state = {
-        mainmenu = true,
-        paused = false,
-        running = false,
-        ended = false,
-    }
-}
 
+local game = Gamestate()
 
 
 local cat = Cat()
-local menu = Menu()
+local menu = Menu(game)
+game = menu.game
 local mousedisplay = Mouse()
 
 function love.load() --loads initial variables
