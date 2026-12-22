@@ -37,14 +37,42 @@ function Menu()
                 else
                     Button(20, y, 200, 40, option, love.graphics.newFont(32), 0, colour, false):draw()
                 end
+
+            if love.mouse.isDown(1) and self.selected_option ~= 0 then
+                self:selectPage()
+            end  
+        end
             self.selected_option = 0
             mousedisplay:draw()
             mousedisplay:update()  -- mouse being updated
+        end, --ends drawmenu function
+        selectPage = function(self)
+            if self.selected_option == 1 then
+                -- Continue
+                Page("Continue", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+            elseif self.selected_option == 2 then
+                -- New Game
+                Page("New Game", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+            elseif self.selected_option == 3 then
+                -- Load Saved Game
+                Page("Load Saved Game", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+            elseif self.selected_option == 4 then
+                -- Settings
+                Page("Settings", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+            elseif self.selected_option == 5 then
+                -- Level Select
+                Page("Level Select", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+            elseif self.selected_option == 6 then
+                -- Quit
+                love.event.quit()
+            end
         end
-    end
+        
 
-    }
+    
 
+
+}
 end
 
 return Menu
