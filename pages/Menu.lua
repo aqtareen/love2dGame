@@ -23,19 +23,21 @@ function Menu()
             y = 100
             for i, option in ipairs(self.options) do
                 y = y + 80
-                if i == self.selected_option then
-                    love.graphics.setColor(1, 0, 0)
-                else
-                    love.graphics.setColor(1, 1, 1)
+                if mousedisplay.x > 20 and mousedisplay.x < 220 and mousedisplay.y > y and mousedisplay.y < y + 40 then
+                    self.selected_option = i
                 end
                 local _, word_count = option:gsub("%S+", "")
+                local colour = {1, 1, 1, 1}
+                if i==self.selected_option then
+                    colour = {1, 0, 0, 1}
+                end
                 if (word_count > 2) then
-                    Button(20, y, 200, 80, option, love.graphics.newFont(32), 0, {1, 1, 1, 1}, false):draw()
+                    Button(20, y, 200, 80, option, love.graphics.newFont(32), 0, colour, false):draw()
                     y=y+40
                 else
-                    Button(20, y, 200, 40, option, love.graphics.newFont(32), 0, {1, 1, 1, 1}, false):draw()
+                    Button(20, y, 200, 40, option, love.graphics.newFont(32), 0, colour, false):draw()
                 end
-               
+            self.selected_option = 0
             mousedisplay:draw()
             mousedisplay:update()  -- mouse being updated
         end
