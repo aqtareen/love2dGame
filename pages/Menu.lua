@@ -20,8 +20,6 @@ function Menu()
 
         drawMenu = function(self)
             self.Page:drawpage()
-            mousedisplay:draw()
-            mousedisplay:update()
             y = 100
             for i, option in ipairs(self.options) do
                 y = y + 80
@@ -38,7 +36,8 @@ function Menu()
                     Button(20, y, 200, 40, option, love.graphics.newFont(32), 0, {1, 1, 1, 1}, false):draw()
                 end
                
-
+            mousedisplay:draw()
+            mousedisplay:update()  -- mouse being updated
         end
     end
 
