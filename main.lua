@@ -34,59 +34,29 @@ quads[10] = love.graphics.newQuad(0,1422,QUAD_WIDTH,QUAD_HEIGHT,SPRITE_WIDTH,SPR
 end
 
 function love.update(dt) --dt is delta time, does gameplay
+    mousedisplay:update() 
     if (game.state.reset == true) then
         cat.reset(cat)
         game.state.reset = false
     end
-    mousedisplay:update()
-    --temporary menu keyboard input
-    if love.keyboard.isDown("escape") then
-        game.state.mainmenu = true
-        game.state.running = false
+
+    
+
+    if not game.state.mainmenu and game.state.running then
+        --temporary menu keyboard input
+            if love.keyboard.isDown("escape") then
+            game.state.mainmenu = true
+            game.state.running = false
+            end 
+        cat.move(cat, dt)
     end
-    if love.keyboard.isDown("s") then
-        cat.animation.idle = false
-        cat.y = cat.y + cat.speed
-    elseif love.keyboard.isDown("a") then
-        cat.animation.idle = false
-        cat.x = cat.x - cat.speed
-        cat.animation.direction = "left"
-    elseif love.keyboard.isDown("d") then
-        cat.animation.idle = false
-        cat.x = cat.x + cat.speed
-        cat.animation.direction = "right"
-    elseif love.keyboard.isDown("w") then
-        cat.animation.idle = false
-        cat.y = cat.y - cat.speed
-    else
-        cat.animation.idle = true
-        cat.animation.frame = 1
-    end
-    if not cat.animation.idle then
-            cat.animation.timer = cat.animation.timer + dt
-
-            if cat.animation.timer > 0.2 then
-                cat.animation.timer = 0.1
-
-                cat.animation.frame = cat.animation.frame +1
-
-              if cat.animation.frame > cat.animation.max_frames then
-                cat.animation.frame = 1  
-              end
-            end
-        end
 end
 
 function love.draw() --draws
     love.graphics.printf("FPS: "..tostring(love.timer.getFPS()), love.graphics.newFont(16), 10, love.graphics.getHeight() - 20, love.graphics.getWidth(), "left")
     mousedisplay:draw()
 if not game.state.mainmenu then       
-    love.graphics.scale(0.3)
-    if cat.animation.direction == "right" then
-        love.graphics.draw(cat.sprite, quads[cat.animation.frame], cat.x, cat.y)
-    else
-        love.graphics.draw(cat.sprite, quads[cat.animation.frame], cat.x, cat.y, 0 , -1 , 1, QUAD_WIDTH, 0)
-    end
+   cat.animate(cat)
 else
     menu:drawMenu()
 end
