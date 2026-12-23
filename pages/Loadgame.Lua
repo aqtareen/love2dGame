@@ -7,7 +7,7 @@ local mousedisplay = Mouse()
 function Loadgame()
     return{
         game = nil,
-        
+        backtoMenu = false,
         define = function(self,game)
             self.game = game
         end,
