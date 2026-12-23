@@ -55,7 +55,7 @@ end
 function love.draw() --draws
     love.graphics.printf("FPS: "..tostring(love.timer.getFPS()), love.graphics.newFont(16), 10, love.graphics.getHeight() - 20, love.graphics.getWidth(), "left")
     mousedisplay:draw()
-if not game.state.mainmenu then       
+if not game.state.mainmenu and game.state.running then       
    cat.animate(cat)
 else
     menu:drawMenu()
