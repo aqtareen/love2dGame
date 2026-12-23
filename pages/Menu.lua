@@ -65,9 +65,9 @@ end --ends whole if
             elseif self.selected_option == 3 then
                 menufunc.loadgame(game)
             elseif self.selected_option == 4 then
-                Page("Settings", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+                menufunc.settingpage(game)
             elseif self.selected_option == 5 then
-                Page("Level Select", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+                menufunc.levelselectpage(game)
             elseif self.selected_option == 6 then
                 love.event.quit()
             end

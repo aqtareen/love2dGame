@@ -33,6 +33,7 @@ function love.update(dt) --dt is delta time, does gameplay
             if love.keyboard.isDown("escape") then
             game.state.mainmenu = true
             game.state.running = false
+            menu.inMenu = true
             end 
         cat.move(cat, dt)
     end

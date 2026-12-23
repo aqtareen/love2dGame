@@ -1,7 +1,13 @@
 local love =  require("love")
-local loadgame = require ("pages/loadgame")
+local loadgame = require ("pages/Loadgame")
+local settings = require ("pages/Settings")
+local levelselect = require ("pages/Levelselect")
+
 
 local load = loadgame()
+local setting = settings()
+local levelselect = levelselect()
+
 function Menufunction()
     return{
     continuegame = function(game)
@@ -17,8 +23,15 @@ function Menufunction()
     loadgame = function(game)
         load.define(game)
         load.draw(load)
+    end,
+    settingpage = function(game)
+        setting.define(game)
+        setting.draw(setting)
+    end,
+    levelselectpage = function(game)
+        levelselect.define(game)
+        levelselect.draw(levelselect)
     end
-
     } --object end
     end
 
