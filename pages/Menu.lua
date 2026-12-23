@@ -2,11 +2,12 @@ local love =  require("love")
 local Button = require "/Assets/Button"
 local Mouse = require "/Assets/Mouse"
 local Page = require("/pages/Page")
-
+local Gamestate = require "/Gameflow/Gamestate"
 local mousedisplay = Mouse()
 
-function Menu()
+function Menu(game)
         return {
+            game = game,
         options = {
             "Continue",
             "New Game",
@@ -49,10 +50,14 @@ function Menu()
         selectPage = function(self)
             if self.selected_option == 1 then
                 -- Continue
-                Page("Continue", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+                self.game.state.mainmenu = false
+                self.game.state.running = true
             elseif self.selected_option == 2 then
                 -- New Game
-                Page("New Game", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+                self.game.state.mainmenu = false
+                self.game.state.running = true
+                self.game.level.current = 1
+                self.game.state.reset = true
             elseif self.selected_option == 3 then
                 -- Load Saved Game
                 Page("Load Saved Game", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()

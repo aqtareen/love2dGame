@@ -34,8 +34,16 @@ quads[10] = love.graphics.newQuad(0,1422,QUAD_WIDTH,QUAD_HEIGHT,SPRITE_WIDTH,SPR
 end
 
 function love.update(dt) --dt is delta time, does gameplay
-
+    if (game.state.reset == true) then
+        cat.reset(cat)
+        game.state.reset = false
+    end
     mousedisplay:update()
+    --temporary menu keyboard input
+    if love.keyboard.isDown("escape") then
+        game.state.mainmenu = true
+        game.state.running = false
+    end
     if love.keyboard.isDown("s") then
         cat.animation.idle = false
         cat.y = cat.y + cat.speed

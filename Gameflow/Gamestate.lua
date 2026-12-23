@@ -6,8 +6,14 @@ function Gamestate()
             mainmenu = true,
             paused = false,
             running = false,
+            reset = false,
             ended = false,
+        },
+        level = {
+            current = 1,
+            max = 5,
         }
+
 }
 end
 
