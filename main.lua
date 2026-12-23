@@ -16,20 +16,6 @@ local mousedisplay = Mouse()
 
 function love.load() --loads initial variables
 love.mouse.setVisible(false)
-    --1626x1896
-    SPRITE_WIDTH = 1626
-    SPRITE_HEIGHT =1896
-    QUAD_WIDTH  = 542 
-    QUAD_HEIGHT  = 474
-    local k = 1
-    _G.quads = {}
-        for i = 1, 3 do
-            for j= 1,3 do
-                quads[k] = love.graphics.newQuad(QUAD_WIDTH * (j-1),QUAD_HEIGHT * (i-1), QUAD_WIDTH, QUAD_HEIGHT, SPRITE_WIDTH, SPRITE_HEIGHT)
-                k= k+1
-            end
-    end
-quads[10] = love.graphics.newQuad(0,1422,QUAD_WIDTH,QUAD_HEIGHT,SPRITE_WIDTH,SPRITE_HEIGHT)
 
 end
 
