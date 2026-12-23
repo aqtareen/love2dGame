@@ -2,8 +2,10 @@ local love =  require("love")
 local Button = require "/Assets/Button"
 local Mouse = require "/Assets/Mouse"
 local Page = require("/pages/Page")
-local Gamestate = require "/Gameflow/Gamestate"
+local Menufunctions = require("/pages/Functions/Menufunctions")
 local mousedisplay = Mouse()
+
+local menufunc = Menufunctions()
 
 function Menu(game)
         return {
@@ -18,8 +20,9 @@ function Menu(game)
         },
         Page = Page("Meow nd Woof",love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}),
         selected_option = 0, -- 0 means no selected option, the rest mean the index of the selected option
-
+        inMenu = true,
         drawMenu = function(self)
+            if self.inMenu then
             self.Page:drawpage()
             y = 100
             for i, option in ipairs(self.options) do
@@ -40,35 +43,32 @@ function Menu(game)
                 end
 
             if love.mouse.isDown(1) and self.selected_option ~= 0 then
+                self.inMenu = false
                 self:selectPage()
+
             end  
         end
+        if self.inMenu then
             self.selected_option = 0
+        end
             mousedisplay:draw()
             mousedisplay:update()  -- mouse being updated
+else
+    self:selectPage()
+end --ends whole if
         end, --ends drawmenu function
         selectPage = function(self)
             if self.selected_option == 1 then
-                -- Continue
-                self.game.state.mainmenu = false
-                self.game.state.running = true
+                menufunc.continuegame(game)
             elseif self.selected_option == 2 then
-                -- New Game
-                self.game.state.mainmenu = false
-                self.game.state.running = true
-                self.game.level.current = 1
-                self.game.state.reset = true
+                menufunc.newgame(game)
             elseif self.selected_option == 3 then
-                -- Load Saved Game
-                Page("Load Saved Game", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
+                menufunc.loadgame(game)
             elseif self.selected_option == 4 then
-                -- Settings
                 Page("Settings", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
             elseif self.selected_option == 5 then
-                -- Level Select
                 Page("Level Select", love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}):drawpage()
             elseif self.selected_option == 6 then
-                -- Quit
                 love.event.quit()
             end
         end

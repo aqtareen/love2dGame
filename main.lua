@@ -43,7 +43,7 @@ function love.draw() --draws
     mousedisplay:draw()
 if not game.state.mainmenu and game.state.running then       
    cat.animate(cat)
-else
+elseif game.state.mainmenu then
     menu:drawMenu()
 end
 
