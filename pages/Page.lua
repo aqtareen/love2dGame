@@ -5,8 +5,8 @@ function Page(title, titlefont, bg_image, bg_colour,font_colour)
         title = title,
         titlefont = titlefont,
         bg_image = bg_image,
-        bg_colour = bg_colour,
-        font_colour = font_colour,
+        bg_colour = bg_colour or {0.1, 0.1, 0.1},
+        font_colour = font_colour or {1, 1, 1},
         drawpage = function(self)
             love.graphics.setColor(self.bg_colour)
             love.graphics.rectangle("fill", 0, 0, love.graphics.getWidth(), love.graphics.getHeight())

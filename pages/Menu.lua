@@ -18,7 +18,7 @@ function Menu(game)
             "Level Select",
             "Quit"
         },
-        Page = Page("Meow nd Woof",love.graphics.newFont(40), nil, {0.1, 0.1, 0.1}, {1, 1, 1}),
+        Page = Page("Meow nd Woof",love.graphics.newFont(40), nil),
         selected_option = 0, -- 0 means no selected option, the rest mean the index of the selected option
         inMenu = true,
         drawMenu = function(self)
